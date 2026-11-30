@@ -40,7 +40,7 @@ import InstallButton from "./InstallButton";
 /* =========================================================
    CASE
 ========================================================= */
-const FONT = "/fonts/Inter-SemiBold.otf";
+const FONT = "/fonts/Roboto-Medium.ttf";
 
 const CASE = {
   x: 4.0,
