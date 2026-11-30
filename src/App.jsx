@@ -30,6 +30,8 @@ import * as THREE from "three";
 import "./App.css";
 import MenuBackground from "./MenuBackground";
 import VirtuRigTitle from "./VirtuRigTitle";
+import InstallButton from "./InstallButton";
+
 
 /* =========================================================
    PC ASSEMBLY LAB
@@ -1791,9 +1793,11 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
         </button>
       </div>
 
-      <button className="flow-download-btn" onClick={onDownload}>
+            <button className="flow-download-btn" onClick={onDownload}>
         ⬇ Download results (CSV)
       </button>
+
+      <InstallButton />
     </div>
   );
 }
