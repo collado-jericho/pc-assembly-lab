@@ -1098,7 +1098,7 @@ const removePart = (id) => {
           distance={14}
           color="#b04dff"
         />
- <Environment preset="/hdri/potsdamer_platz_1k.hdr" environmentIntensity={0.5} />
+ <Environment files="/hdri/potsdamer_platz_1k.hdr" environmentIntensity={0.5} />
 
           <HangingCeilingLight />
           <Workbench />
