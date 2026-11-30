@@ -1771,3 +1771,11 @@ button {
   font-size: 13px;
   color: #4ade80;
 }
+/* Download + Install buttons side by side */
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+}

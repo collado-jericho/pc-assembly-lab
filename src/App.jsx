@@ -1793,11 +1793,12 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
         </button>
       </div>
 
-            <button className="flow-download-btn" onClick={onDownload}>
-        ⬇ Download results (CSV)
-      </button>
-
-      <InstallButton />
+        <div className="menu-actions">
+        <button className="flow-download-btn" onClick={onDownload}>
+          ⬇ Download results (CSV)
+        </button>
+        <InstallButton />
+      </div>
     </div>
   );
 }
