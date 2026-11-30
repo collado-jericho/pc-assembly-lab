@@ -151,9 +151,6 @@ export default function MenuBackground() {
   const scope = useRef(null);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
     let layers = [];
 
     scope.current = createScope({ root }).add((self) => {

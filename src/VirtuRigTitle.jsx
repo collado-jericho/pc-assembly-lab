@@ -18,9 +18,6 @@ export default function VirtuRigTitle() {
   const scope = useRef(null);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
     scope.current = createScope({ root }).add(() => {
       // Hide everything first so nothing flashes before its turn
       utils.set(".vr-letter", { opacity: 0 });
