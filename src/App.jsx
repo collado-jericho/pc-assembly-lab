@@ -38,6 +38,7 @@ import VirtuRigTitle from "./VirtuRigTitle";
 /* =========================================================
    CASE
 ========================================================= */
+const FONT = "/fonts/Inter-SemiBold.otf";
 
 const CASE = {
   x: 4.0,
@@ -1095,7 +1096,7 @@ const removePart = (id) => {
           distance={14}
           color="#b04dff"
         />
- <Environment preset="city" environmentIntensity={0.5} />
+ <Environment preset="/hdri/potsdamer_platz_1k.hdr" environmentIntensity={0.5} />
 
           <HangingCeilingLight />
           <Workbench />
@@ -2529,7 +2530,7 @@ function Workbench() {
         </mesh>
       ))}
 
-      <Text
+      <Text font={FONT}
         position={[-4.2, 0.02, 3.35]}
         rotation={[-Math.PI / 2, 0, 0]}
         fontSize={0.16}
@@ -2906,7 +2907,7 @@ function TopIOPanel({ onPower, powered, panelClosed }) {
       ))}
 
       {/* label */}
-      <Text
+      <Text font={FONT}
         position={[-0.10, 0.025, 0.16]}
         rotation={[-Math.PI / 2, 0, 0]}
         fontSize={0.045}
@@ -3002,7 +3003,7 @@ function FrontPanel({ onPower, powered, onTogglePanel }) {
         </RGBGlow>
       ))}
 
-      <Text
+      <Text font={FONT}
         position={[0, -H / 2 + 0.32, 0.06]}
         fontSize={0.09}
         color="#5a636b"
@@ -3066,10 +3067,10 @@ function PCBDetails() {
       <TraceBundle from={[0.50, 0.20]} to={[1.30, 0.20]} count={3} />               {/* M.2 lanes */}
 
       {/* Silkscreen: board model + spec line (top-right, above the RAM) */}
-      <Text position={[1.00, 2.43, 0.045]} fontSize={0.08} color="#8a979d" fillOpacity={0.6} anchorX="center">
+      <Text font={FONT} position={[1.00, 2.43, 0.045]} fontSize={0.08} color="#8a979d" fillOpacity={0.6} anchorX="center">
         LAB-X B860 PRO
       </Text>
-      <Text position={[1.00, 2.33, 0.045]} fontSize={0.04} color="#8a979d" fillOpacity={0.5} anchorX="center">
+      <Text font={FONT} position={[1.00, 2.33, 0.045]} fontSize={0.04} color="#8a979d" fillOpacity={0.5} anchorX="center">
         ATX  ·  DDR5  ·  PCIe 5.0
       </Text>
     </group>
@@ -3106,7 +3107,7 @@ function RearIOCover() {
       ))}
 
       {/* Brand, vertical */}
-      <Text
+      <Text font={FONT}
         position={[0, 0.32, 0.094]}
         rotation={[0, 0, Math.PI / 2]}
         fontSize={0.09}
@@ -3262,7 +3263,7 @@ function Motherboard() {
 
       <ConnectionSockets />
 
-      <Text
+      <Text font={FONT}
         position={[0, -2.72, 0.08]}
         fontSize={0.10}
         color="#8cbca9"
@@ -3331,7 +3332,7 @@ function CPUSocket() {
         />
       </RoundedBox>
 
-      <Text
+      <Text font={FONT}
         position={[0, -0.67, 0.07]}
         fontSize={0.075}
         color="#a7b3ba"
@@ -3420,7 +3421,7 @@ function RAMSlots() {
         )
       )}
 
-      <Text
+      <Text font={FONT}
         position={[0.45, 0.48, 0.07]}
         fontSize={0.075}
         color="#a7b3ba"
@@ -3498,7 +3499,7 @@ function M2Slot() {
 
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.22, 0.07]}
         fontSize={0.075}
         color="#a7b3ba"
@@ -3585,7 +3586,7 @@ function PCIeSlots() {
               </mesh>
             )}
 
-            <Text
+            <Text font={FONT}
               position={[-0.25, 0.16, 0.07]}
               fontSize={0.065}
               color="#7f918c"
@@ -3643,7 +3644,7 @@ function Chipset() {
         ))
       )}
 
-      <Text
+      <Text font={FONT}
         position={[0, -0.38, 0.06]}
         fontSize={0.065}
         color="#a7b3ba"
@@ -3707,7 +3708,7 @@ function SATAPowerSocket({ position }) {
         </mesh>
       ))}
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.14, 0.08]}
         fontSize={0.040}
         color="#a7b3ba"
@@ -3754,7 +3755,7 @@ function CMOSSocket() {
         />
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, -0.31, 0.06]}
         fontSize={0.06}
         color="#9da9ae"
@@ -3801,7 +3802,7 @@ function ATX24Socket() {
       </mesh>
 
       {/* Label: same style and height as CPU EPS 8-PIN / SATA DATA */}
-      <Text position={[0, 0.16, 0.075]} fontSize={0.055} color="#a7b3ba" anchorX="center">
+      <Text font={FONT} position={[0, 0.16, 0.075]} fontSize={0.055} color="#a7b3ba" anchorX="center">
         24-PIN ATX
       </Text>
 
@@ -3879,7 +3880,7 @@ function EPSSocket({ position }) {
         />
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.16, 0.075]}
         fontSize={0.055}
         color="#a7b3ba"
@@ -3950,7 +3951,7 @@ function CPUFanSocket({ position }) {
         />
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.15, 0.075]}
         fontSize={0.05}
         color="#a7b3ba"
@@ -4023,7 +4024,7 @@ function GPUPowerSocket({ position }) {
         />
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.17, 0.08]}
         fontSize={0.05}
         color="#a7b3ba"
@@ -4109,7 +4110,7 @@ function SATADataSocket({ position }) {
         />
       </mesh>
 
-            <Text
+            <Text font={FONT}
        position={[0, 0.16, 0.08]}
        fontSize={0.055}
        color="#a7b3ba"
@@ -4167,7 +4168,7 @@ function CaseFanSocket({ position }) {
         </mesh>
       ))}
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.14, 0.075]}
         fontSize={0.048}
         color="#a7b3ba"
@@ -4225,7 +4226,7 @@ function PowerSWSocket({ position }) {
         </mesh>
       ))}
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.13, 0.07]}
         fontSize={0.045}
         color="#a7b3ba"
@@ -4461,7 +4462,7 @@ function PSUMount({ psuInstalled = false }) {
         <meshStandardMaterial color="#2b333c" metalness={0.8} roughness={0.3} />
       </mesh>
 
-      <Text position={[0, -0.62, 0.56]} fontSize={0.05} color="#6b7680" anchorX="center" anchorY="middle">
+      <Text font={FONT} position={[0, -0.62, 0.56]} fontSize={0.05} color="#6b7680" anchorX="center" anchorY="middle">
         PSU SHROUD
       </Text>
 
@@ -4480,10 +4481,10 @@ function PSUMount({ psuInstalled = false }) {
           </mesh>
 
           {/* label on the front face */}
-          <Text position={[0, 0.06, 0.58]} fontSize={0.09} color="#60a5fa" anchorX="center" anchorY="middle" fontWeight="bold">
+          <Text font={FONT} position={[0, 0.06, 0.58]} fontSize={0.09} color="#60a5fa" anchorX="center" anchorY="middle" fontWeight="bold">
             PSU BAY
           </Text>
-          <Text position={[0, -0.08, 0.58]} fontSize={0.045} color="#93c5fd" anchorX="center" anchorY="middle">
+          <Text font={FONT} position={[0, -0.08, 0.58]} fontSize={0.045} color="#93c5fd" anchorX="center" anchorY="middle">
             Place the PSU here
           </Text>
         </group>
@@ -4556,10 +4557,10 @@ function HDDCage() {
       ))}
 
       {/* Labels */}
-      <Text position={[0, 0.50, 0.405]} fontSize={0.03} color="#9eabb1" anchorX="center">
+      <Text font={FONT} position={[0, 0.50, 0.405]} fontSize={0.03} color="#9eabb1" anchorX="center">
         3.5 HDD BAY
       </Text>
-      <Text position={[0, 0.58, 0.40]} fontSize={0.05} color="#65737a" anchorX="center">
+      <Text font={FONT} position={[0, 0.58, 0.40]} fontSize={0.05} color="#65737a" anchorX="center">
         DRIVE CAGE
       </Text>
 
@@ -4617,7 +4618,7 @@ function RearIOShield() {
         </mesh>
       ))}
 
-      <Text
+      <Text font={FONT}
         position={[0, -0.24, 0.02]}
         fontSize={0.05}
         color="#8a949a"
@@ -4776,7 +4777,7 @@ function AirflowArrow({ position, label }) {
         {mat}
       </mesh>
 
-      <Text position={[0.04, 0.14, 0]} fontSize={0.07} color="#7dd3fc" anchorX="center">
+      <Text font={FONT} position={[0.04, 0.14, 0]} fontSize={0.07} color="#7dd3fc" anchorX="center">
         {label}
       </Text>
     </group>
@@ -5886,7 +5887,7 @@ function GPUInstalled({ powered = false }) {
         />
       ))}
 
-      <Text position={[0, 0.14, 0.38]} fontSize={0.075} color="#a8b2b8" anchorX="center">
+      <Text font={FONT} position={[0, 0.14, 0.38]} fontSize={0.075} color="#a8b2b8" anchorX="center">
         GPU
       </Text>
     </group>
@@ -5983,7 +5984,7 @@ function SSDInstalled() {
       </mesh>
 
       {/* label, facing the front */}
-      <Text position={[-0.08, 0.075, 0.024]} fontSize={0.045} color="#aeb6ba" anchorX="center">
+      <Text font={FONT} position={[-0.08, 0.075, 0.024]} fontSize={0.045} color="#aeb6ba" anchorX="center">
         NVMe
       </Text>
     </group>
@@ -6016,10 +6017,10 @@ function ChipsetInstalled() {
       </mesh>
 
       {/* Labels */}
-      <Text position={[-0.12, 0.05, 0.059]} fontSize={0.08} color="#e2e8ec" anchorX="center">
+      <Text font={FONT} position={[-0.12, 0.05, 0.059]} fontSize={0.08} color="#e2e8ec" anchorX="center">
         PCH
       </Text>
-      <Text position={[-0.12, -0.04, 0.059]} fontSize={0.035} color="#9aa5ab" anchorX="center">
+      <Text font={FONT} position={[-0.12, -0.04, 0.059]} fontSize={0.035} color="#9aa5ab" anchorX="center">
         CHIPSET
       </Text>
 
@@ -6101,7 +6102,7 @@ function PCIeExpansionInstalled({
 
       </RoundedBox>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.13, 0.02]}
         fontSize={0.065}
         color="#9fc7d8"
@@ -6164,7 +6165,7 @@ function CMOSInstalled() {
 
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.12, 0]}
         fontSize={0.05}
         color="#606970"
@@ -6305,7 +6306,7 @@ function PSUInstalled() {
             <meshStandardMaterial color="#d6b451" metalness={0.95} roughness={0.1} />
           </mesh>
           {/* label, on the top face in front of the port */}
-          <Text
+          <Text font={FONT}
             position={[0, 0.002, 0.085]}
             rotation={[-Math.PI / 2, 0, 0]}
             fontSize={0.03}
@@ -6362,7 +6363,7 @@ function HDDInstalled() {
       </mesh>
 
       {/* Label */}
-      <Text position={[-0.15, 0, 0.316]} fontSize={0.06} color="#d0d7da" anchorX="center">
+      <Text font={FONT} position={[-0.15, 0, 0.316]} fontSize={0.06} color="#d0d7da" anchorX="center">
         3.5 HDD
       </Text>
 
@@ -6375,7 +6376,7 @@ function HDDInstalled() {
         <boxGeometry args={[0.07, 0.012, 0.004]} />
         <meshStandardMaterial color="#d6b451" metalness={0.95} roughness={0.1} />
       </mesh>
-      <Text position={[0.24, 0.055, 0.318]} fontSize={0.025} color="#aab4ba" anchorX="center">
+      <Text font={FONT} position={[0.24, 0.055, 0.318]} fontSize={0.025} color="#aab4ba" anchorX="center">
         DATA
       </Text>
 
@@ -6388,7 +6389,7 @@ function HDDInstalled() {
         <boxGeometry args={[0.11, 0.012, 0.004]} />
         <meshStandardMaterial color="#d6b451" metalness={0.95} roughness={0.1} />
       </mesh>
-      <Text position={[0.41, 0.055, 0.318]} fontSize={0.025} color="#aab4ba" anchorX="center">
+      <Text font={FONT} position={[0.41, 0.055, 0.318]} fontSize={0.025} color="#aab4ba" anchorX="center">
         POWER
       </Text>
     </group>
@@ -6558,7 +6559,7 @@ function Monitor({ powered, faultScreen = null }) {
         </mesh>
 
         {/* Chin: brand logo + power LED */}
-        <Text position={[0, -0.967, 0.042]} fontSize={0.03} color="#6b7280" anchorX="center" anchorY="middle">
+        <Text font={FONT} position={[0, -0.967, 0.042]} fontSize={0.03} color="#6b7280" anchorX="center" anchorY="middle">
           LAB-X
         </Text>
         <mesh position={[1.62, -0.967, 0.042]}>
@@ -6585,10 +6586,10 @@ function Monitor({ powered, faultScreen = null }) {
               <planeGeometry args={[1.3, 0.45]} />
               <meshBasicMaterial color="#1f2937" />
             </mesh>
-            <Text position={[0, 0.06, 0.052]} fontSize={0.11} color="#e5e7eb" anchorX="center" anchorY="middle">
+            <Text font={FONT} position={[0, 0.06, 0.052]} fontSize={0.11} color="#e5e7eb" anchorX="center" anchorY="middle">
               No Signal
             </Text>
-            <Text position={[0, -0.10, 0.052]} fontSize={0.045} color="#9ca3af" anchorX="center" anchorY="middle">
+            <Text font={FONT} position={[0, -0.10, 0.052]} fontSize={0.045} color="#9ca3af" anchorX="center" anchorY="middle">
               Check the cable connection (HDMI / DP)
             </Text>
           </>
@@ -6597,11 +6598,11 @@ function Monitor({ powered, faultScreen = null }) {
         {/* ===== FAULT: BIOS error text ===== */}
         {faultType === "bios" && (
           <>
-            <Text position={[-1.50, 0.80, 0.05]} fontSize={0.06} color="#6b7280" anchorX="left">
+            <Text font={FONT} position={[-1.50, 0.80, 0.05]} fontSize={0.06} color="#6b7280" anchorX="left">
               LAB-X BIOS v2.10
             </Text>
             {faultScreen.lines.map((line, i) => (
-              <Text
+              <Text font={FONT}
                 key={i}
                 position={[-1.50, 0.55 - i * 0.18, 0.05]}
                 fontSize={0.085}
@@ -6632,10 +6633,10 @@ function Monitor({ powered, faultScreen = null }) {
               <circleGeometry args={[0.035, 20]} />
               <meshBasicMaterial color="#f59e0b" />
             </mesh>
-            <Text position={[0.62, -0.42, 0.053]} fontSize={0.055} color="#f8fafc" anchorX="left" anchorY="middle">
+            <Text font={FONT} position={[0.62, -0.42, 0.053]} fontSize={0.055} color="#f8fafc" anchorX="left" anchorY="middle">
               {faultScreen.title}
             </Text>
-            <Text
+            <Text font={FONT}
               position={[0.50, -0.56, 0.053]}
               fontSize={0.042}
               color="#94a3b8"
@@ -6651,13 +6652,13 @@ function Monitor({ powered, faultScreen = null }) {
         {/* ===== 1. BOOT LOGO ===== */}
         {phase === "logo" && (
           <>
-            <Text position={[0, 0.15, 0.05]} fontSize={0.26} color="#e5e7eb" anchorX="center" fontWeight="bold">
+            <Text font={FONT} position={[0, 0.15, 0.05]} fontSize={0.26} color="#e5e7eb" anchorX="center" fontWeight="bold">
               LAB-X
             </Text>
-            <Text position={[0, -0.12, 0.05]} fontSize={0.07} color="#9ca3af" anchorX="center">
+            <Text font={FONT} position={[0, -0.12, 0.05]} fontSize={0.07} color="#9ca3af" anchorX="center">
               B860 PRO SERIES
             </Text>
-            <Text position={[0, -0.75, 0.05]} fontSize={0.06} color="#6b7280" anchorX="center">
+            <Text font={FONT} position={[0, -0.75, 0.05]} fontSize={0.06} color="#6b7280" anchorX="center">
               Press DEL to enter Setup  ·  F8 for Boot Menu
             </Text>
           </>
@@ -6668,7 +6669,7 @@ function Monitor({ powered, faultScreen = null }) {
           <>
             {POST_LINES.slice(0, postCount).map((line, i) => (
               <group key={i}>
-                <Text
+                <Text font={FONT}
                   position={[-1.50, 0.75 - i * 0.18, 0.05]}
                   fontSize={0.085}
                   color="#cbd5e1"
@@ -6677,7 +6678,7 @@ function Monitor({ powered, faultScreen = null }) {
                   {line.label}
                 </Text>
                 {line.status && (
-                  <Text
+                  <Text font={FONT}
                     position={[1.50, 0.75 - i * 0.18, 0.05]}
                     fontSize={0.085}
                     color="#4ade80"
@@ -6709,7 +6710,7 @@ function Monitor({ powered, faultScreen = null }) {
               </mesh>
             ))}
 
-            <Text position={[0, -0.1, 0.05]} fontSize={0.14} color="#ffffff" anchorX="center" fontWeight="bold">
+            <Text font={FONT} position={[0, -0.1, 0.05]} fontSize={0.14} color="#ffffff" anchorX="center" fontWeight="bold">
               SYSTEM READY
             </Text>
 
@@ -6726,7 +6727,7 @@ function Monitor({ powered, faultScreen = null }) {
             </mesh>
 
             {/* clock */}
-            <Text position={[1.60, -0.87, 0.053]} fontSize={0.055} color="#e2e8f0" anchorX="right" anchorY="middle">
+            <Text font={FONT} position={[1.60, -0.87, 0.053]} fontSize={0.055} color="#e2e8f0" anchorX="right" anchorY="middle">
               10:24 AM
             </Text>
           </>
@@ -7247,10 +7248,10 @@ function PartsRack({ installed = [], show = true }) {
       </RoundedBox>
 
       {/* Title */}
-      <Text position={[cx, top + 0.28, depthZ]} fontSize={0.22} color="#c4cbd0" anchorX="center" fontWeight="bold">
+      <Text font={FONT} position={[cx, top + 0.28, depthZ]} fontSize={0.22} color="#c4cbd0" anchorX="center" fontWeight="bold">
         PARTS RACK
       </Text>
-      <Text position={[cx, top + 0.10, depthZ]} fontSize={0.08} color="#6b7680" anchorX="center">
+      <Text font={FONT} position={[cx, top + 0.10, depthZ]} fontSize={0.08} color="#6b7680" anchorX="center">
         Drag a part from its slot into the PC
       </Text>
 
@@ -7288,7 +7289,7 @@ function PartsRack({ installed = [], show = true }) {
             </mesh>
 
             {done && (
-              <Text position={[0, -0.36, 0.02]} fontSize={0.075} color="#4ade80" anchorX="center" anchorY="middle">
+              <Text font={FONT}  position={[0, -0.36, 0.02]} fontSize={0.075} color="#4ade80" anchorX="center" anchorY="middle">
                 INSTALLED
               </Text>
             )}
@@ -7634,7 +7635,7 @@ onPointerOut={() => {
         </group>
 
         {/* Label: same spot on every card (bottom), short name; full name on hover */}
-        <Text
+        <Text font={FONT}
          position={[0, -0.40, 0.30]}
          fontSize={0.095}
          color={
@@ -7655,7 +7656,7 @@ onPointerOut={() => {
         </Text>
 
         {validTarget && (
-          <Text
+          <Text font={FONT}
             position={[
               0,
               part.size[1] / 2 + 0.10,
@@ -8087,7 +8088,7 @@ function ConnectorVisual({ label, pins = 4 }) {
         );
       })}
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.19, 0]}
         fontSize={0.055}
         color="#a7b3ba"
@@ -8119,7 +8120,7 @@ function CableConnectorVisual({ label, color }) {
         <meshStandardMaterial color="#c7a64b" metalness={0.8} roughness={0.2} />
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.18, 0]}
         fontSize={0.052}
         color="#a7b3ba"
@@ -8401,7 +8402,7 @@ function PSUVisual() {
 
       </mesh>
 
-      <Text
+      <Text font={FONT}
         position={[0, 0.02, 0.67]}
         fontSize={0.07}
         color="#9ca6ac"
@@ -8568,7 +8569,7 @@ function PCIeExpansionVisual({
         )
       )}
 
-      <Text
+      <Text font={FONT}
         position={[
           0,
           0.08,
