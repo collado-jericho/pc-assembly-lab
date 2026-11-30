@@ -1707,13 +1707,7 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
   // Entrance animation: header → name box → cards → download button
   useEffect(() => {
     const anims = [
-      // logo pops in with a springy wobble
-      animate(".brand-icon", {
-        scale: [0.5, 1],
-        rotate: [-15, 0],
-        duration: 1200,
-        ease: "outElastic(1, .5)",
-      }),
+    
 
       // ★ CHANGE 1: subtitle and name box rise in (h1 removed — VirtuRigTitle animates itself)
       animate(".flow-header > p, .flow-name-input", {
@@ -1758,8 +1752,6 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
       <MenuBackground />
 
       <div className="flow-header">
-        <span className="brand-icon">🖥️</span>
-        {/* ★ CHANGE 3: animated title instead of <h1>VirtuRig</h1> */}
         <VirtuRigTitle />
         <p>Choose the simulation you want to practice.</p>
       </div>
