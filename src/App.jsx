@@ -28,6 +28,8 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 
 import "./App.css";
+import MenuBackground from "./MenuBackground";
+import VirtuRigTitle from "./VirtuRigTitle";
 
 /* =========================================================
    PC ASSEMBLY LAB
@@ -1710,8 +1712,8 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
         ease: "outElastic(1, .5)",
       }),
 
-      // title, subtitle and name box rise in one after another
-      animate(".flow-header h1, .flow-header p, .flow-name-input", {
+      // ★ CHANGE 1: subtitle and name box rise in (h1 removed — VirtuRigTitle animates itself)
+      animate(".flow-header > p, .flow-name-input", {
         opacity: [0, 1],
         translateY: [24, 0],
         duration: 700,
@@ -1747,11 +1749,15 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
   const drop = (e) =>
     animate(e.currentTarget, { translateY: 0, scale: 1, duration: 300, ease: "outQuad" });
 
- return (
-  <div className="flow-screen">
+  return (
+    // ★ CHANGE 2: added "home-screen" and the animated background
+    <div className="flow-screen home-screen">
+      <MenuBackground />
+
       <div className="flow-header">
         <span className="brand-icon">🖥️</span>
-        <h1>VirtuRig</h1>
+        {/* ★ CHANGE 3: animated title instead of <h1>VirtuRig</h1> */}
+        <VirtuRigTitle />
         <p>Choose the simulation you want to practice.</p>
       </div>
 
@@ -1765,19 +1771,19 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
       />
 
       <div className="flow-choices">
-            <button className="flow-card" onClick={() => onSelectMode("assemble")} onMouseEnter={lift} onMouseLeave={drop}>
+        <button className="flow-card" onClick={() => onSelectMode("assemble")} onMouseEnter={lift} onMouseLeave={drop}>
           <span className="flow-card-icon">🔧</span>
           <strong>Computer Assembly</strong>
           <span>Build a PC from scratch, part by part.</span>
         </button>
 
-            <button className="flow-card" onClick={() => onSelectMode("disassemble")} onMouseEnter={lift} onMouseLeave={drop}>
+        <button className="flow-card" onClick={() => onSelectMode("disassemble")} onMouseEnter={lift} onMouseLeave={drop}>
           <span className="flow-card-icon">🧰</span>
           <strong>Computer Disassembly</strong>
           <span>Start with a complete PC and safely remove each part.</span>
         </button>
 
-            <button className="flow-card" onClick={() => onSelectMode("diagnose")} onMouseEnter={lift} onMouseLeave={drop}>
+        <button className="flow-card" onClick={() => onSelectMode("diagnose")} onMouseEnter={lift} onMouseLeave={drop}>
           <span className="flow-card-icon">🩺</span>
           <strong>Fault Diagnosis</strong>
           <span>A built PC has a problem. Find the cause and fix it.</span>
@@ -1790,7 +1796,6 @@ function SimulatorHome({ onSelectMode, studentName, onNameChange, onDownload }) 
     </div>
   );
 }
-
 /* =========================================================
    QUIZ SCREEN (shared by pre-test and post-test)
 ========================================================= */
